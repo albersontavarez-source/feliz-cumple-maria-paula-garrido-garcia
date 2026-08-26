@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Weather Dashboard</h1>
+    <p class="birthday">Feliz cumpleaños Maria Paula Garrido García — que sepas que siempre te llevo en mi corazón</p>
+
+    <section class="search">
+      <input id="city-input" type="search" placeholder="Enter city (e.g. London)" />
+      <button id="search-btn">Search</button>
+    </section>
+
+    <section id="result" class="result hidden">
+      <div id="current" class="current"></div>
+      <h2>7-day Forecast</h2>
+      <div id="forecast" class="forecast"></div>
+    </section>
+
+    <div id="error" class="error hidden"></div>
+  </main>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
