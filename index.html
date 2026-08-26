@@ -1,30 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Weather Dashboard</title>
-  <link rel="stylesheet" href="src/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz Cumpleaños, Maria Paula ❤️</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{display:grid;place-items:center;background:radial-gradient(circle at 20% 20%,#fff 0 3%,transparent 4%),linear-gradient(135deg,#ffd1e3,#d9e7ff 55%,#ffe8b8);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.card{position:relative;width:min(92vw,680px);padding:52px 28px;text-align:center;border-radius:32px;background:rgba(255,255,255,.88);box-shadow:0 25px 70px #0002;backdrop-filter:blur(8px);animation:appear 1s ease}
+.badge{font-size:4.2rem;animation:bounce 1.5s ease-in-out infinite}
+h1{margin:10px 0;font-size:clamp(2.3rem,8vw,4.8rem);line-height:1.05}
+h2{margin:18px 0;font-size:clamp(1.4rem,5vw,2.2rem)}
+p{font-size:clamp(1.1rem,3.5vw,1.45rem);line-height:1.6;margin:12px 0}
+button{margin-top:18px;border:0;border-radius:999px;padding:13px 24px;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 8px 20px #0002}
+.heart{display:inline-block;color:#e63970;font-size:2.5rem;animation:pulse 1s infinite}
+.piece{position:fixed;top:-50px;pointer-events:none;font-size:25px;animation:fall linear forwards}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:white;opacity:.7;animation:twinkle 2s infinite}
+@keyframes appear{from{opacity:0;transform:scale(.85) translateY(25px)}to{opacity:1;transform:none}}
+@keyframes bounce{50%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes pulse{50%{transform:scale(1.22)}}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.5)}}
+</style>
 </head>
 <body>
-  <main class="container">
-    <h1>Weather Dashboard</h1>
-    <p class="birthday">Feliz cumpleaños Maria Paula Garrido García — que sepas que siempre te llevo en mi corazón</p>
-
-    <section class="search">
-      <input id="city-input" type="search" placeholder="Enter city (e.g. London)" />
-      <button id="search-btn">Search</button>
-    </section>
-
-    <section id="result" class="result hidden">
-      <div id="current" class="current"></div>
-      <h2>7-day Forecast</h2>
-      <div id="forecast" class="forecast"></div>
-    </section>
-
-    <div id="error" class="error hidden"></div>
-  </main>
-
-  <script src="src/app.js"></script>
+<div class="card">
+  <div class="badge">🎂</div>
+  <h1>🎉 ¡Feliz Cumpleaños! 🎉</h1>
+  <h2>Maria Paula Garrido García</h2>
+  <p>Feliz cumpleaños, siempre te llevo en mi corazón <span class="heart">❤️</span></p>
+  <p>✨ Que tengas un día lleno de alegría, sonrisas y momentos bonitos. ✨</p>
+  <button onclick="celebrate()">🎈 ¡Celebrar!</button>
+</div>
+<script>
+const emojis=["🎈","🎉","✨","💖","🎂","⭐"];
+function confetti(n=55){
+  for(let i=0;i<n;i++){
+    const e=document.createElement("div");
+    e.className="piece"; e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.animationDuration=(2.8+Math.random()*3.5)+"s";
+    e.style.animationDelay=(Math.random()*1.5)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),7000);
+  }
+}
+function celebrate(){confetti(90)}
+for(let i=0;i<18;i++){
+  const s=document.createElement("div");s.className="spark";
+  s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*100+"vh";
+  s.style.animationDelay=Math.random()*2+"s";document.body.appendChild(s);
+}
+confetti(45);
+</script>
 </body>
 </html>
